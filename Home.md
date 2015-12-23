@@ -41,7 +41,7 @@ From Horizon, examining the 'admin' project you will see an empty Network. You c
 
 Launch two or three instances on each network segments. Once they have started, you can examine the route table on the Compute Nodes where you will see tap interfaces for each VM running on the node.
 
-If you log in to any of the instances (from Compute Node, 'ssh cirros@<IP address>'), you will be able to ping other instances on the same segment. If you traceroute the path to other instances you will see two intermediate router hops along the path between hosts. Each host is a router hop, so two router entries in the trace indicate the router on the host at the source and the routed on the destination host.
+If you log in to any of the instances (from Compute Node, 'ssh cirros@<IP address>'), you will be able to ping other instances on the same segment. If you traceroute the path to other instances you will see two intermediate router hops along the path between the instances. Each host is a router hop, so two router entries in the trace indicate the router on the host at the source and the routed on the destination host.
 
 Trying to ping instances on different Segments will fail. 
 

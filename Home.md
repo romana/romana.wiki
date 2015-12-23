@@ -1,4 +1,6 @@
-This page is also [available at ](http://romana.io/try_romana/)
+This page is also available on the [Romana Project Site](http://romana.io/try_romana/)
+
+### Try it Now
 
 Romana v0.1 lets you build isolated multi-tenant networks in OpenStack on without an overlay network. The current installer builds an OpenStack cluster in AWS on EC2 instances. 
 

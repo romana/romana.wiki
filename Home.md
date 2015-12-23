@@ -14,7 +14,7 @@ The EC2 installation creates an OpenStack DevStack cluster (Liberty release) wit
 
 The default configuration partitions the address space so that 8 bits are used for the Host ID, 4 bits for the Tenant and Segment IDs as well as 8 bits for the endpoint ID. While this may not be an efficient allocation for a production deployment, it has the advantage of creating IP addresses that make it easy to see what is happening.
 
-Two Tenants are created: 'admin' and 'demo'. They each have up to 2 network segments named 's1' and 's2'. The Segment is specified in the 'Advanced' tab in Horizon when an Instance is launched. 
+Two Tenants are created: 'admin' and 'demo'. They each have up to 2 network segments named 's1' and 's2'. The Segment is specified by setting a value for the 'Romana Network Segment' field in the 'Advanced Options' tab in Horizon when an Instance is launched. 
 
 
 #### What You Can Do
@@ -46,8 +46,11 @@ If you log in to any of the instances (from Compute Node, 'ssh cirros@IP_address
 
 Trying to ping instances on different Segments will fail.
 
+You can relaunch DevStack with a different number of Compute nodes by changing the *devstack_compute_node* value in the [configuration file](https://github.com/romana/romana/blob/master/romana-install/group_vars/all) and running ./romana-setup again.
+
 Beyond these simple tests, OpenStack will behave exactly as it always does.
 
 > Release v0.1 does not support Tenant isolation
 
 You can visit the other Romana [repositories](https://github.com/romana/core) to see the Go code, run tests, etc.
+

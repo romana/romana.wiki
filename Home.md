@@ -2,7 +2,7 @@
 
 ---
 
-Romana v0.1 lets you build isolated multi-tenant networks in OpenStack without an overlay network. The current installer builds an OpenStack cluster in AWS on EC2 instances. 
+Romana v0.6 lets you build isolated multi-tenant networks in OpenStack without an overlay network. The current installer builds an OpenStack cluster in AWS on EC2 instances. 
 
 You will need to set up your laptop with AWS command line tools and have your own AWS account to launch the CloudFormation scripts that provision the EC2 instances as OpenStack nodes and installs Romana. The Romana repository's [README](http://www.github.com/romana/romana/blob/master/README.md) file has the latest detail on how to set up your environment and get started. 
 
@@ -10,7 +10,7 @@ We will be updating this release soon to also include a local deployment option 
 
 #### What Gets Installed
 
-The EC2 installation takes 30-40 mins to complete (on t2.large instances) and creates an OpenStack DevStack cluster (Liberty release) with a single Controller Node and up to 4 Compute Nodes. Each OpenStack Node runs on a dedicated EC2 instance. Romana installs its OpenStack ML2 and IPAM drivers and creates a Romana router gateway interface on each Compute Node. 
+The EC2 installation takes about 20-25 mins to complete (on t2.large instances) and creates an OpenStack DevStack cluster (Liberty release) with a single Controller Node and up to 4 Compute Nodes. Each OpenStack Node runs on a dedicated EC2 instance. Romana installs its OpenStack ML2 and IPAM drivers and creates a Romana router gateway interface on each Compute Node. 
 
 The default configuration partitions the address space so that 8 bits are used for the Host ID, 4 bits for the Tenant and Segment IDs as well as 8 bits for the endpoint ID. While this may not be an efficient allocation for a production deployment, it has the advantage of creating IP addresses that make it easy to see what is happening. 
 
@@ -45,10 +45,17 @@ From Horizon, examining the 'admin' project you will see an empty Network. You c
 
 Launch two or three instances on each network segment. Once they have started, you can examine the route table on the Compute Nodes where you will see tap interfaces for each VM running on the node. Note the way the addresses have been set using Host, Tenant and Segment IDs.
 
-If you log in to any of the instances (from Compute Node, 'ssh cirros@IP_address', or use the Console tab of the Horizon instance detail), you will be able to ping other instances on the same segment. If you traceroute the path to another instance on the same segment, *on the same Host*, you will see the router hop of the local host. Trying to ping instances on different Segments will fail.
+If you log in to any of the instances (from Compute Node, 'ssh cirros@IP_address', or use the Console tab of the Horizon instance detail), you will be able to ping other instances on the same segment. If you *traceroute* the path to another instance, you will see the router hops along the path. 
+
+    $ traceroute 10.1.19.5
+    traceroute to 10.1.19.5 (10.1.19.5), 30 hops max, 46 byte packets
+    1  ip-192-168-0-10 (192.168.0.10)  0.299 ms  0.033 ms  0.185 ms
+    2  ip-192-168-0-11 (192.168.0.11)  0.592 ms  0.484 ms  0.593 ms
+    3  10.1.19.5 (10.1.19.5)  1.158 ms  0.643 ms  1.226 ms
+    $
 
 
-> Note: *traceroute* to an instance on a different Host will fail since the default firewall rules for segment isolation block UDP from external hosts.
+Trying to ping instances on different Segments will fail.
 
 Try launching more instances as a different Tenant (demo). There you will see addresses being assigned to the instances with a different Tenant ID. Pinging these instances from any of the 'admin' Tenant instances will fail.
 
@@ -57,3 +64,4 @@ You can relaunch DevStack with a different number of Compute nodes by changing t
 This release of Romana does not provide any mechanism to configure routes between segments or to an external network. This will be available in an upcoming release. See the Romana [Roadmap](/roadmap/) for details.
 
 You can visit the other Romana [repositories](https://github.com/romana/core) to see the Go code, run tests, etc.
+

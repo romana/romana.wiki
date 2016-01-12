@@ -1,7 +1,7 @@
 # Roadmap for the Romana project
 
 ### 0.6.0
-_Done! January 2016_
+_Done!_
 
 First ‘release’. Suitable for demos.
 * Deploy scripts create an AWS cluster with Romana-enabled Devstack.
@@ -11,13 +11,11 @@ First ‘release’. Suitable for demos.
 * Static security rules suitable for small demos.
 
 ### 0.6.1
-_Middle of January 2016_
 
 * Introduce versioning to the ‘romana’ and ‘networking-romana’ repos.
 * Stretch goal: Implement cleanup after a guest instance has been deleted.
 
 ### 0.6.2
-_End of January 2016_
 
 * Provide helper scripts to create tenants and segments.
 * Deployment scripts to support deployment on Vagrant.
@@ -25,7 +23,6 @@ _End of January 2016_
 * A “test-this” script for developers, so they can trigger Jenkins to build and push binaries for their version of the code, and then refer to those for a cluster deployment.
 
 ### 0.7.0
-_End of February 2016_
 
 * Deployment scripts for Kubernetes, similar to what we currently have for Devstack.
 * Provide framework for command line tools. A few simple commands should be implemented as a sort of reference implementation. We do not need a full compliment of tools at this point, but need to establish some good patterns for how to write them. For example: Have a command to show full cluster status another to list all known tenants and segments. Also, see next item.
@@ -34,7 +31,6 @@ _End of February 2016_
 * Timeout and retry for requests between micro services.
 
 ### 0.8.0
-_March 10, 2016, or before KubeCon in London_
 
 * Auth service and auth framework in place to secure network requests.
 * Transaction support across operations involving multiple ones of our micro services. In our constraint environment a number of simplified assumptions can be made to arrive at an elegant solution for this.
@@ -42,7 +38,6 @@ _March 10, 2016, or before KubeCon in London_
 * A few first command line tools demonstrating some simple service insertion features, simple PoC style, not fully done yet.
 
 ### 1.0.0
-_April 24, 2016, or before OpenStack summit in Austin_
 
 * Service insertion framework.
 * Use/configure NAT gateways.
@@ -54,8 +49,4 @@ User/market feedback determines the order and priority of these items and will d
 * IPv6
 * Ability to manage multiple Romana address spaces, possibly via VLANs
 * Floating IPs
-* Multi-hop routes managed across ToRs and other devices (possibly a partial commercial feature)
-* Import of user accounts (we might have some of this in 0.7.0 already) (possibly a partial commercial feature)
-* Detailed monitoring and alerting (possible commercial feature)
-* Support for VM migration (possible commercial feature)
-* Integration with enterprise DHCP service (possible commercial feature)
+* Import of user accounts (we might have some of this in 0.7.0 already)

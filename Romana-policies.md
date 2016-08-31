@@ -68,6 +68,4 @@ Example:
 }
 ```
 
-test
-
 

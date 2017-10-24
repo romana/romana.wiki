@@ -63,7 +63,7 @@ Note that in the configuration we usually don't list the actual hosts. As nodes/
 
 ## Single, flat network with host-specific prefixes
 
-Same as above, but this time we want each host to have its own 'prefix group': All endpoints in a host should share the same prefix. This is useful if you wish to manually set routes in other parts of the network, so that traffic to pods can be delivered to the correct host.
+Same as above, but this time we want each host to have its own 'prefix group': All endpoints on a host should share the same prefix. This is useful if you wish to manually set routes in other parts of the network, so that traffic to pods can be delivered to the correct host.
 
 Note that Romana automatically calculates prefixes for each prefix group: The available overall address space is carved up based on the number of groups. The example below shows this in the comments.
 
@@ -162,9 +162,9 @@ It is possible to define multiple topologies, which are handled by Romana at the
 
 Romana can ensure that tenants are given addresses from specific address ranges. This allows separation of traffic in the network, using traditional CIDR based filtering and security policies.
 
-This is accomplished via a new element: The `tenants` spec that can be provided with each network definition.
+This is accomplished via a new element: A `tenants` spec can be provided with each network definition.
 
-Note that Romana does NOT influence the placement of new pods/VMs. This is done by the environment (Kubernetes or OpenStack) independently of Romana. Therefore, unless you have specified particular tenant-specific placement options in the environment, it is usually a good idea to re-use the same topology - or at least a topology for all cluster hosts - for each tenant.
+Note that Romana does NOT influence the placement of new pods/VMs. This is done by the environment (Kubernetes or OpenStack) independently of Romana. Therefore, unless you have specified particular tenant-specific placement options in the environment, it is usually a good idea to re-use the same topology - or at least use a topology for all cluster hosts - for each tenant.
 
     {
         "networks": [
@@ -195,11 +195,11 @@ Note that Romana does NOT influence the placement of new pods/VMs. This is done 
 
 The topology file is used to model your network. Let's say you wish to deploy a cluster across four racks in your data center. Let's assume each rack has a ToR and that ToRs can communicate with each other. Under each ToR (in each rack) there are multiple hosts.
 
-As nodes/hosts are added to your cluster, you should provide labels in the meta data of each host, which can assist Romana in placing the host in the correct prefix group. Both Kubernetes and OpenStack allow you to define labels for nodes. You can choose whatever label names and values you wish, just make sure they express the rack of the host and are the same in the environment (Kubernetes or OpenStack) as well as in the Romana topology configuration.
+As nodes/hosts are added to your cluster, you should provide labels in the meta data of each host, which can assist Romana in placing the host in the correct, rack-specific prefix group. Both Kubernetes and OpenStack allow you to define labels for nodes. You can choose whatever label names and values you wish, just make sure they express the rack of the host and are the identical in the environment (Kubernetes or OpenStack) as well as in the Romana topology configuration.
 
 In this example, we use `rack` as the label. We introduce a new element to the Romana topology configuration: The `assignment` spec, which can be part of each group definition.
 
-Note that such a multi-rack deployment would usually also involve the installation of the _Romana route publisher_, so that ToRs can be configured with the block routes to each host in the rack.
+Note that such a multi-rack deployment would usually also involve the installation of the _Romana route publisher_, so that ToRs can be configured with the block routes to the hosts in the rack.
 
     {
         "networks": [

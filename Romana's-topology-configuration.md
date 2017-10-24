@@ -39,8 +39,6 @@ Use this configuration if you have hosts on a single network segment: All hosts 
 
 Note that in the configuration we usually don't list the actual hosts. As nodes/hosts are added to a cluster, Romana selects the 'group' to which the host will be assigned automatically.
 
-Note further that address blocks - and therefore IP addresses - may be
-
     {
         "networks": [                           # 'networks' or CIDRs from which Romana chooses endpoint addresses
             {

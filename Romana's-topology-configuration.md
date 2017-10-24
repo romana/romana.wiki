@@ -11,7 +11,7 @@ Key to Romana's topology aware IPAM is the _topology configuration_. In this con
 
 # Examples
 
-To make it easy for you to get started we have put together this page with examples for common configurations. The configurations specified in JSON. To explain individual lines, we have added occasional comments (starting with '#'). Since JSON does not natively support comments, you would need to strip out those before using any of these sample config files.
+To make it easy for you to get started we have put together this page with examples for common configurations. The configurations are specified in JSON. To explain individual lines, we have added occasional comments (starting with '#'). Since JSON does not natively support comments, you would need to strip out those before using any of these sample config files.
 
 We have the following examples:
 

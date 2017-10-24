@@ -25,7 +25,7 @@ We have the following examples:
 
 ## Terminology
 
-Some key terminology useful to understand the examples:
+Some useful terminology:
 
 * **Network**: Romana's IPAM assigns chooses endpoint IP addresses from one or more address ranges (CIDRs). Each of those is called a "network" in the Romana topology configuration. 
 * **Address block**: Romana manages IP addresses in small blocks. Usually these blocks may contain 8, 16 or 32 addresses. If an IP address is needed on a host, Romana assigns one of those blocks there, then uses up the block addresses for any further endpoints on the host before assigning a new block. Block sizes are specified as network mask lengths, such as "/29". You see this parameter in the topology configuration, but for the most part you can just leave it at "/29".

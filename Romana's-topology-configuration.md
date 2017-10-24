@@ -27,10 +27,10 @@ We have the following examples:
 
 Some useful terminology:
 
-* **Network**: Romana's IPAM assigns chooses endpoint IP addresses from one or more address ranges (CIDRs). Each of those is called a "network" in the Romana topology configuration. 
-* **Address block**: Romana manages IP addresses in small blocks. Usually these blocks may contain 8, 16 or 32 addresses. If an IP address is needed on a host, Romana assigns one of those blocks there, then uses up the block addresses for any further endpoints on the host before assigning a new block. Block sizes are specified as network mask lengths, such as "/29". You see this parameter in the topology configuration, but for the most part you can just leave it at "/29".
+* **Network**: Romana's IPAM chooses endpoint IP addresses from one or more address ranges (CIDRs). Each of those is called a "network" in the Romana topology configuration. 
+* **Address block**: Romana manages IP addresses in small blocks. Usually these blocks may contain 8, 16 or 32 addresses. If an IP address is needed on a host, Romana assigns one of those blocks there, then uses up the block addresses for any further endpoints on the host before assigning a new block. Block sizes are specified as network mask lengths, such as "/29". You see this parameter in the topology configuration. It effects some networking internals, such as the number of routes created on hosts or ToRs. For the most part you don't need to worry about it and can just leave it at "/29".
 * **Tenant**: This may be an OpenStack tenant, or a Kubernetes namespace.
-* **Group**: This is a key concept of Romana's IPAM. All hosts within a group will use endpoint addresses that share the same network prefix. That's why "groups" are sometimes called "prefix groups". This is an important consideration for topology aware addressing and route aggregation.
+* **Group**: This is a key concept of Romana's IPAM. All hosts within a group will use endpoint addresses that share the same network prefix. That's why Romana's "groups" are also called "prefix groups". This is an important consideration for topology aware addressing and route aggregation.
 * **Prefix group**: See "group".
 
 ## Single, flat network

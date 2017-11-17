@@ -4,7 +4,7 @@ Romana VIPs are defined by an annotation in a [service spec](https://raw.githubu
 
 Romana VIPs are useful for exposing services on datacenter LANs that only need simple kubeproxy load balancing across pods. Romana VIPs can also be used to expose individual pods when a stable IP is required, such as Cassandra and other Big Data applications. Romana VIPs work in conjunction with [Romana DNS](https://github.com/romana/romanadns), which can be deployed as a service discovery mechanism for individual pods exposed outside of a cluster.
 
-Romana VIPs are available on only one node at a time and failover to a backup node requires they both be on the same network segment. 
+Romana VIP failover requires that all nodes be on the same network segment. Addresses for Romana VIPs must be manually provisioned on the network.
 
 ### Example configuration and yaml file
 

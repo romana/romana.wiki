@@ -1,7 +1,7 @@
 # Romana Route Publisher Add-On
 
 For Kubernetes clusters installed in datacenters, it is useful to enable the
-Romana Route Publishe add-on.  It is used to automatically announce routes for
+Romana Route Publisher add-on.  It is used to automatically announce routes for
 Romana addresses to your BGP- or OSPF-enabled router, removing the need to
 configure these manually.
 

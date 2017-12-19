@@ -15,7 +15,7 @@ The example below shows a RomanaIP (192.168.99.101) configured on a node for the
     metadata:
       name: nginx
       annotations:
-        romanaip: '{"auto": false, "ip": "192.168.99.101"}'
+        romanavip: '{"auto": false, "ip": "192.168.99.101"}'
     ...
 
 

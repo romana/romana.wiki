@@ -27,7 +27,7 @@ metadata:
   labels:
     app: nginx
   annotations:
-    romanaip: '{"auto": false, "ip": "192.168.99.101"}'
+    romanavip: '{"auto": false, "ip": "192.168.99.101"}'
 spec:
   ports:
   - protocol: TCP
